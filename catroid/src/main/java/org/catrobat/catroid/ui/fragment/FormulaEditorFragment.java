@@ -296,6 +296,7 @@ public class FormulaEditorFragment extends Fragment implements ViewTreeObserver.
 		formulaEditorClipboard =
 				new FormulaEditorClipboard(formulaEditorEditText);
 
+		UiUtils.applyBottomEdge2EdgeInsets(formulaEditorKeyboard);
 		updateBrickView();
 
 		fragmentView.getViewTreeObserver().addOnGlobalLayoutListener(this);

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -46,6 +46,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public final class UiUtils {
 
@@ -161,5 +164,46 @@ public final class UiUtils {
 				return convertView;
 			}
 		};
+	}
+
+	public static void applyTopEdge2EdgeInsets(@NonNull View view) {
+		ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+			int consideredUIComponents =
+					WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+			Insets topInsets = insets.getInsets(consideredUIComponents);
+
+			v.setPadding(
+					v.getPaddingLeft(), topInsets.top, v.getPaddingRight(), v.getPaddingBottom());
+
+			return WindowInsetsCompat.CONSUMED;
+		});
+	}
+
+	public static void applyBottomEdge2EdgeInsets(@NonNull View view) {
+		ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+			int consideredUIComponents = WindowInsetsCompat.Type.systemBars();
+			Insets bottomInsets = insets.getInsets(consideredUIComponents);
+
+			ViewGroup.MarginLayoutParams params =
+					(ViewGroup.MarginLayoutParams) v.getLayoutParams();
+			params.bottomMargin = bottomInsets.bottom;
+
+			return WindowInsetsCompat.CONSUMED;
+		});
+	}
+
+	public static void applyRecyclerViewEdge2EdgeInsets(@NonNull View view) {
+		ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+			int consideredUIComponents =
+					WindowInsetsCompat.Type.systemBars()
+							| WindowInsetsCompat.Type.displayCutout()
+							| WindowInsetsCompat.Type.ime();
+			Insets allInsets = insets.getInsets(consideredUIComponents);
+
+			v.setPadding(
+					v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), allInsets.bottom);
+
+			return WindowInsetsCompat.CONSUMED;
+		});
 	}
 }
