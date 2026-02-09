@@ -23,7 +23,6 @@
 
 package org.catrobat.catroid.stage;
 
-import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -85,8 +84,9 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 	private int requiredResourceCounter;
 	private Set<Integer> failedResources;
 
-	private StageActivity stageActivity;
-	private final SpeechRecognitionHolderFactory speechRecognitionHolderFactory = get(SpeechRecognitionHolderFactory.class);
+	private final StageActivity stageActivity;
+	private final SpeechRecognitionHolderFactory speechRecognitionHolderFactory =
+			get(SpeechRecognitionHolderFactory.class);
 
 	StageResourceHolder(final StageActivity stageActivity) {
 		this.stageActivity = stageActivity;
@@ -170,8 +170,7 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 			connectBTDevice(BluetoothDevice.ARDUINO);
 		}
 
-		if (ProjectManager.getInstance().getCurrentProject().hasMultiplayerVariables()) {
-			requiredResourceCounter++;
+		if (requiredResourcesSet.contains(Brick.BLUETOOTH_MULTIPLAYER)) {
 			connectBTDevice(BluetoothDevice.MULTIPLAYER);
 		}
 
@@ -353,10 +352,9 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 		speechRecognitionHolderFactory.getInstance().initSpeechRecognition(stageActivity, this);
 		Intent intent = new Intent(stageActivity, getClass());
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-			int flags = PendingIntent.FLAG_IMMUTABLE | Intent.FLAG_ACTIVITY_SINGLE_TOP;
-			intent.addFlags(PendingIntent.FLAG_IMMUTABLE | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+			intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 			stageActivity.pendingIntent = PendingIntent.getActivity(stageActivity, 0, intent,
-					flags);
+					PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_NO_CREATE);
 		} else {
 			intent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
 			stageActivity.pendingIntent = PendingIntent.getActivity(stageActivity, 0,
@@ -510,10 +508,11 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 		}
 	}
 
-	private void connectBTDevice(Class<? extends BluetoothDevice> service) {
-		BluetoothDeviceService btService = ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE);
+	private void connectBTDevice(Class<? extends BluetoothDevice> deviceType) {
+		BluetoothDeviceService btService =
+				ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE);
 
-		if (btService.connectDevice(service, stageActivity, REQUEST_CONNECT_DEVICE)
+		if (btService.connectDevice(deviceType, stageActivity, REQUEST_CONNECT_DEVICE)
 				== BluetoothDeviceService.ConnectDeviceResult.ALREADY_CONNECTED) {
 			resourceInitialized();
 		}
@@ -526,7 +525,9 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 		if (RaspberryPiService.getInstance().connect(host, port)) {
 			resourceInitialized();
 		} else {
-			ToastUtil.showError(stageActivity, stageActivity.getString(R.string.error_connecting_to, host, port));
+			ToastUtil.showError(
+					stageActivity,
+					stageActivity.getString(R.string.error_connecting_to, host, port));
 			endStageActivity();
 		}
 	}
@@ -544,7 +545,8 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 		resourceInitialized();
 	}
 
-	// for GatherCollisionInformationTask.OnPolygonLoadedListener, this is NOT any Activity or Lifecycle event
+	// for GatherCollisionInformationTask.OnPolygonLoadedListener,
+	// this is NOT any Activity or Lifecycle event
 	@Override
 	public void onFinished() {
 		resourceInitialized();

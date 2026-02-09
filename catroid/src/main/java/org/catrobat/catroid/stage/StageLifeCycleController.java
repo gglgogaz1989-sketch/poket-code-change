@@ -184,7 +184,7 @@ public final class StageLifeCycleController {
 			SensorHandler.startSensorListener(stageActivity);
 
 			for (Sprite sprite : spriteList) {
-				if (sprite.getPlaySoundBricks().size() > 0) {
+				if (!sprite.getPlaySoundBricks().isEmpty()) {
 					stageActivity.stageAudioFocus.requestAudioFocus();
 					break;
 				}
@@ -203,9 +203,10 @@ public final class StageLifeCycleController {
 			}
 
 			if (resourcesSet.contains(Brick.BLUETOOTH_LEGO_NXT)
+					|| resourcesSet.contains(Brick.BLUETOOTH_LEGO_EV3)
 					|| resourcesSet.contains(Brick.BLUETOOTH_PHIRO)
 					|| resourcesSet.contains(Brick.BLUETOOTH_SENSORS_ARDUINO)
-					|| ProjectManager.getInstance().getCurrentProject().hasMultiplayerVariables()) {
+					|| resourcesSet.contains(Brick.BLUETOOTH_MULTIPLAYER)) {
 				try {
 					ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE).start();
 				} catch (MindstormsException e) {

@@ -165,7 +165,7 @@ public class Project implements Serializable {
 	}
 
 	public boolean hasScene() {
-		return (sceneList.size() > 0);
+		return !sceneList.isEmpty();
 	}
 
 	public Scene getDefaultScene() {
@@ -337,7 +337,7 @@ public class Project implements Serializable {
 	}
 
 	public boolean hasMultiplayerVariables() {
-		return multiplayerVariables.size() > 0;
+		return !multiplayerVariables.isEmpty();
 	}
 
 	public boolean addMultiplayerVariable(UserVariable multiplayerVariable) {
@@ -422,6 +422,11 @@ public class Project implements Serializable {
 		if (isCastProject()) {
 			resourcesSet.add(Brick.CAST_REQUIRED);
 		}
+
+		if (hasMultiplayerVariables()) {
+			resourcesSet.add(Brick.BLUETOOTH_MULTIPLAYER);
+		}
+
 		ActionFactory physicsActionFactory = new ActionPhysicsFactory();
 		ActionFactory actionFactory = new ActionFactory();
 
@@ -436,6 +441,7 @@ public class Project implements Serializable {
 				}
 			}
 		}
+
 		return resourcesSet;
 	}
 
