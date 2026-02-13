@@ -559,7 +559,13 @@ public class FormulaElement implements Serializable {
 	private Object interpretFunctionIndexOfItem(Object left, Scope scope) {
 		if (rightChild.getElementType() == ElementType.USER_LIST) {
 			UserList userList = UserDataWrapper.getUserList(rightChild.value, scope);
-			return (double) (userList.getIndexOf(left) + 1);
+			int index = userList.getIndexOf(left);
+			if (leftChild.type == ElementType.FUNCTION
+					&& (leftChild.value.equalsIgnoreCase("true") || leftChild.value.equalsIgnoreCase(
+					"false"))) {
+				index = userList.getIndexOf(Boolean.valueOf(leftChild.value.toLowerCase()));
+			}
+			return (double) (index + 1);
 		}
 
 		return FALSE;
