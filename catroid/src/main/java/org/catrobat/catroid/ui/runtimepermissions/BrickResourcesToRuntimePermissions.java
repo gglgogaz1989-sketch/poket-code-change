@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -58,12 +58,12 @@ public final class BrickResourcesToRuntimePermissions {
 		throw new AssertionError("No.");
 	}
 
-	@SuppressLint("UseSparseArrays")
-	public static List<String> translate(Brick.ResourcesSet brickResources) {
+	@SuppressLint({"UseSparseArrays", "InlinedApi"})
+	public static List<String> translate(Brick.ResourcesSet brickResources, int apiLevel) {
 		Map<Integer, List<String>> brickResourcesToPermissions = new HashMap<>();
 		brickResourcesToPermissions.put(
 				Brick.SENSOR_GPS, Arrays.asList(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION));
-
+		
 		List<String> bluetoothPermissions = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 				? Arrays.asList(BLUETOOTH_ADVERTISE, BLUETOOTH_SCAN, BLUETOOTH_CONNECT)
 				: Arrays.asList(BLUETOOTH_ADMIN, BLUETOOTH);

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -66,8 +66,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import androidx.annotation.VisibleForTesting;
-
 import static android.app.Activity.RESULT_CANCELED;
 import static android.app.Activity.RESULT_OK;
 import static android.content.Context.VIBRATOR_SERVICE;
@@ -93,10 +91,10 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 		TouchUtil.reset();
 	}
 
-	@VisibleForTesting(otherwise = VisibleForTesting.PACKAGE_PRIVATE)
-	public static List<String> getProjectsRuntimePermissionList() {
+	public static List<String> getProjectsRuntimePermissionList(int apiLevel) {
 		return BrickResourcesToRuntimePermissions.translate(
-				ProjectManager.getInstance().getCurrentProject().getRequiredResources());
+				ProjectManager.getInstance().getCurrentProject().getRequiredResources(),
+				apiLevel);
 	}
 
 	public void initResources() {
@@ -288,18 +286,18 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 		if (requiredResourcesSet.contains(Brick.NETWORK_CONNECTION)) {
 			if (!Utils.isNetworkAvailable(stageActivity)) {
 				new AlertDialog.Builder(new ContextThemeWrapper(stageActivity, R.style.Theme_AppCompat_Dialog))
-					.setTitle(R.string.error_no_network_title)
-					.setPositiveButton(R.string.preference_title, (dialog, whichButton) -> {
-						stageActivity.startActivity(new Intent(Settings.ACTION_SETTINGS));
-					})
-					.setNegativeButton(R.string.cancel, (dialog, whichButton) -> {
-						endStageActivity();
-					})
-					.setOnDismissListener(dialog -> {
-						endStageActivity();
-					})
-					.create()
-					.show();
+						.setTitle(R.string.error_no_network_title)
+						.setPositiveButton(R.string.preference_title, (dialog, whichButton) -> {
+							stageActivity.startActivity(new Intent(Settings.ACTION_SETTINGS));
+						})
+						.setNegativeButton(R.string.cancel, (dialog, whichButton) -> {
+							endStageActivity();
+						})
+						.setOnDismissListener(dialog -> {
+							endStageActivity();
+						})
+						.create()
+						.show();
 			} else {
 				resourceInitialized();
 			}
