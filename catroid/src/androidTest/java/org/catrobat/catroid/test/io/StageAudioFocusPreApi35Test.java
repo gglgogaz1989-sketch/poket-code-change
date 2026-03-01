@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,9 +20,11 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 package org.catrobat.catroid.test.io;
 
 import android.media.AudioManager;
+import android.os.Build;
 
 import org.catrobat.catroid.io.StageAudioFocus;
 import org.junit.After;
@@ -37,7 +39,7 @@ import static junit.framework.Assert.assertFalse;
 import static junit.framework.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
-public class StageAudioFocusTest {
+public class StageAudioFocusPreApi35Test {
 
 	private StageAudioFocus audioFocus = null;
 
@@ -53,18 +55,30 @@ public class StageAudioFocusTest {
 
 	@Test
 	public void testRequestAndReleaseAudioFocus() {
-		assertFalse(audioFocus.isAudioFocusGranted());
-		audioFocus.requestAudioFocus();
-		assertTrue(audioFocus.isAudioFocusGranted());
-		audioFocus.releaseAudioFocus();
-		assertFalse(audioFocus.isAudioFocusGranted());
+		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+			assertFalse(audioFocus.isAudioFocusGranted());
+			audioFocus.requestAudioFocus();
+			assertTrue(audioFocus.isAudioFocusGranted());
+			audioFocus.releaseAudioFocus();
+			assertFalse(audioFocus.isAudioFocusGranted());
+		}
 	}
 
 	@Test
 	public void testIfAudioFocusGetsAbandonedOnAudioFocusLossEvent() {
-		audioFocus.requestAudioFocus();
-		assertTrue(audioFocus.isAudioFocusGranted());
-		audioFocus.onAudioFocusChange(AudioManager.AUDIOFOCUS_LOSS);
-		assertFalse(audioFocus.isAudioFocusGranted());
+		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+			audioFocus.requestAudioFocus();
+			assertTrue(audioFocus.isAudioFocusGranted());
+			audioFocus.onAudioFocusChange(AudioManager.AUDIOFOCUS_LOSS);
+			assertFalse(audioFocus.isAudioFocusGranted());
+		}
+	}
+
+	@Test
+	public void testIfAudioFocusIsNotGrantedWithoutActivityInForeground() {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+			audioFocus.requestAudioFocus();
+			assertFalse(audioFocus.isAudioFocusGranted());
+		}
 	}
 }
