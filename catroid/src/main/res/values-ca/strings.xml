@@ -544,7 +544,7 @@
     <string formatted="false" name="renamed_project">Renamed project</string>
     <!--  -->
     <!-- ProjectListActivity and ProjectListFragment -->
-    <string formatted="false" name="project_list_title">Projects</string>
+    <string formatted="false" name="project_list_title">Projectes</string>
     <string formatted="false" name="last_used">Last access:</string>
     <string formatted="false" name="size">Size:</string>
     <string formatted="false" name="description">Description:</string>
