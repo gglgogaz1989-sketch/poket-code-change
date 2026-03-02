@@ -91,7 +91,7 @@
     <string formatted="false" name="main_menu_new">Nytt projekt</string>
     <string formatted="false" name="main_menu_programs">Program</string>
     <string formatted="false" name="main_menu_help">Hjälp</string>
-    <string formatted="false" name="main_menu_web">Catrobat community</string>
+    <string formatted="false" name="main_menu_web">Catrobat</string>
     <string formatted="false" name="main_menu_upload">Ladda upp program</string>
     <string formatted="false" name="main_menu_play">Play project</string>
     <string formatted="false" name="main_menu_rate_app">Betygsätt oss!</string>
